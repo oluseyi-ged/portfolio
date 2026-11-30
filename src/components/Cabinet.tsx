@@ -14,6 +14,28 @@ const subscribeHash = (onChange: () => void) => {
 const readHash = () => window.location.hash.replace(/^#/, "");
 
 /**
+ * A drawer of coloured folders, drawn only from the brand's three colours:
+ * three reds, two blues and the paper neutral. Ordered so no two neighbours
+ * merge into one another, and every ink clears 4.5:1 on its own card.
+ */
+const FOLDERS = [
+  { card: "#d6342f", ink: "#ffffff" },
+  { card: "#22406f", ink: "#ffffff" },
+  { card: "#b9d3ee", ink: "#0f0f12" },
+  { card: "#8e2320", ink: "#fff1ee" },
+  { card: "#e8e3d6", ink: "#0f0f12" },
+  { card: "#3c6abf", ink: "#ffffff" },
+];
+
+const folderOf = (slug: string) =>
+  FOLDERS[
+    Math.max(
+      0,
+      work.findIndex((p) => p.slug === slug),
+    ) % FOLDERS.length
+  ];
+
+/**
  * The filing cabinet. Each engagement is a folder; pulling a tab opens the file.
  *
  * Structurally this is an accordion, not a tab strip: each tab sits directly
@@ -151,6 +173,7 @@ export function Cabinet() {
             baseId={baseId}
             onOpen={() => pick(p.slug)}
             onKeyDown={(e) => onKeyDown(e, i)}
+            behind={i === 0 ? null : folderOf(shown[i - 1].slug).card}
             tabRef={(el) => {
               tabRefs.current[i] = el;
             }}
@@ -193,6 +216,7 @@ function Folder({
   baseId,
   onOpen,
   onKeyDown,
+  behind,
   tabRef,
 }: {
   project: Project;
@@ -201,19 +225,32 @@ function Folder({
   baseId: string;
   onOpen: () => void;
   onKeyDown: (e: React.KeyboardEvent) => void;
+  /** The card colour of the folder in front of this one, if any. */
+  behind: string | null;
   tabRef: (el: HTMLButtonElement | null) => void;
 }) {
   const tabId = `${baseId}-tab-${project.slug}`;
   const panelId = `${baseId}-panel-${project.slug}`;
+  const folder = folderOf(project.slug);
+
+  // Tabs step across the drawer, the way a row of real folders does.
+  const tabInset = `calc(var(--page-x) + ${index} * clamp(0.5rem, 3.2vw, 3.5rem))`;
 
   return (
     <section
       id={project.slug}
       className="scroll-mt-24"
-      style={{ zIndex: index + 1 }}
+      style={{ zIndex: index + 1, color: folder.ink }}
     >
-      {/* The tab rises from the top-left edge of the band. */}
-      <Reveal className="flex items-end gap-1.5 pl-(--page-x)">
+      {/* The tab is cut from the same card as the folder, and meets it with
+          no seam: one piece, not a label stuck on a slab. */}
+      <Reveal
+        className="flex items-end"
+        style={{
+          paddingLeft: tabInset,
+          backgroundColor: behind ?? "transparent",
+        }}
+      >
         <h3 className="contents">
           <button
             ref={tabRef}
@@ -223,33 +260,28 @@ function Folder({
             aria-controls={panelId}
             onClick={onOpen}
             onKeyDown={onKeyDown}
-            className={`tab-shape inline-flex h-10 min-w-[12rem] max-w-[20rem] items-center px-6 text-left transition-colors md:h-11 ${
-              open
-                ? "bg-accent text-accent-ink"
-                : "bg-field text-field-ink hover:brightness-95"
+            className={`-mb-px inline-flex h-10 min-w-[10rem] max-w-[20rem] items-center rounded-t-[0.9rem] px-5 text-left transition-transform duration-300 md:h-12 md:px-7 ${
+              open ? "" : "hover:-translate-y-0.5"
             }`}
+            style={{ backgroundColor: folder.card, color: folder.ink }}
           >
-            <span className="t-sub truncate font-medium">{project.name}</span>
+            <span className="t-sub truncate font-(family-name:--font-fraunces)">
+              {project.name}
+            </span>
           </button>
         </h3>
       </Reveal>
 
-      {/* The band. Open, it is the brightest thing on the screen. */}
-      <div
-        className={`transition-colors duration-300 ${
-          open ? "bg-field text-field-ink" : "bg-surface text-ink"
-        }`}
-      >
-        <Reveal className="mx-(--page-x) py-4">
-          <div className="flex items-baseline justify-between gap-4">
-            <p className="t-small font-medium">{project.client}</p>
-            <p className="t-small opacity-80">{project.category}</p>
-          </div>
+      <div style={{ backgroundColor: folder.card }}>
+        {/* Closed, a folder is a thin band: just enough to say what is inside. */}
+        <Reveal className="mx-(--page-x) flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3">
+          <p className="t-small font-medium">{project.client}</p>
           {!open && (
-            <p className="t-body mt-1 max-w-[62ch] opacity-80">
+            <p className="t-small hidden min-w-0 flex-1 truncate opacity-80 sm:block">
               {project.summary}
             </p>
           )}
+          <p className="t-small ml-auto opacity-80">{project.category}</p>
         </Reveal>
 
         {/* The file slides open. `animate` runs on mount, so the panel is
@@ -331,7 +363,14 @@ function FolderContents({ project }: { project: Project }) {
 
         <ul className="mb-6 flex flex-wrap gap-2">
           {project.stack.map((s) => (
-            <li key={s} className="t-small bg-field-ink/10 px-2.5 py-1">
+            <li
+              key={s}
+              className="t-small px-2.5 py-1"
+              style={{
+                backgroundColor:
+                  "color-mix(in oklab, currentColor 14%, transparent)",
+              }}
+            >
               {s}
             </li>
           ))}

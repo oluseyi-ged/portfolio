@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /**
  * An entrance for one part of a section.
@@ -15,10 +15,12 @@ export function Reveal({
   children,
   delay = 0,
   className,
+  style,
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
+  style?: CSSProperties;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -54,7 +56,7 @@ export function Reveal({
       ref={ref}
       className={className}
       data-reveal-item=""
-      style={{ transitionDelay: `${delay}s` }}
+      style={{ ...style, transitionDelay: `${delay}s` }}
     >
       {children}
     </div>

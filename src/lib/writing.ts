@@ -92,12 +92,19 @@ async function get(url: string) {
  * a Medium post that also exists there becomes that post's `mirror` link, and
  * one that does not is listed on its own.
  *
- * Cached for an hour, so a new post appears without a redeploy. If a feed is
- * unreachable the other still renders, and if both fail the fallback list does.
+ * Cached for five minutes, so a new post appears without a redeploy. An hour
+ * was too long to wait to see something you just published, and the feeds are
+ * cheap: at most one request each per five minutes however busy the page is.
+ *
+ * Revalidation is triggered by a request, so the first visit after the window
+ * is served the previous list while the new one is fetched behind it.
+ *
+ * If a feed is unreachable the other still renders, and if both fail the
+ * fallback list does.
  */
 export async function getPosts(): Promise<Post[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
 
   const [devtoResult, mediumResult] = await Promise.allSettled([
     get(DEVTO).then((r) => r.json() as Promise<DevtoArticle[]>),

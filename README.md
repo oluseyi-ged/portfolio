@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Oluwaseyi Komolafe
 
-## Getting Started
-
-First, run the development server:
+Next.js (App Router) + TypeScript + Tailwind v4 + Motion. Deploys to Vercel with
+no configuration.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # http://localhost:3000
+npm run build   # production build + type check
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing the content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every word on the site lives in `src/content/`. Nothing else needs touching to
+change copy.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| File | What it holds |
+| --- | --- |
+| `profile.ts` | Name, hero line, contact details, links, skills, education |
+| `work.ts` | The six case-study folders: role, body, metrics, stack, store links, screenshots |
+| `roles.ts` | Every employer, role and what you built. `current: true` marks the current one |
+| `playground.ts` | Ghost, DeckPlan, Selah, the deep-link library |
+| `writing.ts` | Writing *corrections* only. The posts themselves are fetched live |
+| `strip.ts` | The row of files that crosses the first screen |
 
-## Learn More
+### Writing is live
 
-To learn more about Next.js, take a look at the following resources:
+The Writing page fetches Dev.to and Medium every hour, so a new post appears
+without a redeploy. Dev.to is canonical; a Medium post that also exists there
+becomes that post's "Also on Medium" link, and a Medium-only post gets its own
+row.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`src/content/writing.ts` holds only what the feeds cannot know or get wrong:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `overrides` — Dev.to's tags are wrong on a few posts ("Highlight Text in
+  React Native" is tagged streaming/watchlist). Anything not listed uses the
+  feed as-is, so new posts need no edit.
+- `mediumPairs` — the known Dev.to/Medium pairings. Titles drift between
+  platforms, so these are pinned by hand; loose matching would risk pairing two
+  different posts.
+- `fallbackPosts` — shown only if both feeds are unreachable.
 
-## Deploy on Vercel
+`npm run check:writing` tests the merge offline. Medium's RSS only returns your
+latest ~10 posts, which is a Medium limitation.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Two rules the content files are built around:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Metrics only come from the CV.** Never add a number you cannot point at.
+- **No dates anywhere.** This is a portfolio, not a CV. Roles show the company,
+  the role and what was built.
+
+## Images
+
+- `public/work/` — App Store screenshots, pulled from each app's live listing.
+- `public/icons/` — the real App Store icons.
+- `public/play/` — Ghost (cropped out of its browser frame; the past-meetings
+  shot has its real transcript titles blurred), Selah, DeckPlan.
+- `public/writing/` — each post's own Dev.to cover.
+- `public/me/` — the portrait.
+
+## Design
+
+The direction is "the dark room": one field top to bottom and, in it, lit
+things. Folder tabs are the signature of the Work section. Tokens live at the
+top of `src/app/globals.css` — one ground, one ink, one accent (poppy red, on
+the live thing), powder blue as the field colour of an open folder. Light and
+dark both ship; the toggle defaults to the system setting and only stores a
+choice once someone makes one.
+
+`accent` is the fill colour and `accent-text` the readable tint for small text,
+which differ because poppy red cannot pass contrast both on paper and on black.
+Use `bg-accent` + `text-accent-ink` for fills and `text-accent-text` for type.
+
+Base element styles must stay inside `@layer base`, or they outrank Tailwind's
+utilities and silently win.
+
+## Before launch
+
+- Set `NEXT_PUBLIC_SITE_URL` to the real domain so OG tags and canonicals point
+  at it. It currently falls back to a placeholder Vercel URL.
+- Update the CV PDF to drop "DevOps" before linking it from the site.
+- Update the GitHub profile website field, which still points at the dead
+  `bit.ly/roythedeveloper`.

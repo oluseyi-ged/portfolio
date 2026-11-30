@@ -1,69 +1,92 @@
-import Image from "next/image";
+import Link from "next/link";
+import { HeroStrip } from "@/components/HeroStrip";
+import { Cabinet } from "@/components/Cabinet";
+import { Reveal } from "@/components/Reveal";
+import { profile } from "@/content/profile";
+import { roles } from "@/content/roles";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      {/* Lit strip, four corners. The row is the one loud moment. */}
+      <section className="flex min-h-[calc(100svh-4.5rem)] flex-col justify-between py-6 md:py-10">
+        <div className="mx-(--page-x) flex items-baseline justify-between gap-6">
+          <p className="t-small font-medium">
+            {profile.name}, {profile.role.toLowerCase()}
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href={profile.links.github}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noreferrer noopener"
+            className="t-small hidden text-muted transition-colors hover:text-accent-text sm:inline"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+            GitHub
           </a>
         </div>
-      </main>
-    </div>
+
+        <HeroStrip />
+
+        <div className="mx-(--page-x) flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <Reveal>
+              <h1 className="t-display max-w-[14ch]">{profile.line}</h1>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <p className="t-body mt-6 max-w-[46ch] text-muted md:mt-8">
+                {profile.blurb}
+              </p>
+            </Reveal>
+          </div>
+          <Reveal delay={0.24}>
+            <Link
+              href="/work"
+              className="inline-flex min-h-12 shrink-0 items-center bg-accent px-6 text-accent-ink transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              Open the cabinet
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* The cabinet itself, the page's spine. */}
+      <section className="py-16 md:py-28">
+        <Reveal>
+          <h2 className="t-head mx-(--page-x) mb-3 max-w-[18ch]">
+            Six files, shipped
+          </h2>
+          <p className="t-body mx-(--page-x) mb-10 max-w-[52ch] text-muted">
+            Banking, payments and customer conversations, for clients in Lagos and
+            London. Pull a tab to open the file.
+          </p>
+        </Reveal>
+        <Cabinet />
+      </section>
+
+      {/* Where he has worked, no dates. */}
+      <section className="mx-(--page-x) py-16 md:py-28">
+        <Reveal>
+          <h2 className="t-head mb-10 max-w-[16ch]">Who I have built for</h2>
+        </Reveal>
+        <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+          {roles.map((r, i) => (
+            <li key={r.company}>
+              <Reveal delay={i * 0.05}>
+                <h3 className="t-sub font-medium">{r.company}</h3>
+                <p className="t-small mb-1 text-accent-text">{r.title}</p>
+                <p className="t-body text-muted">{r.what}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+        <Reveal>
+          <Link
+            href="/about"
+            className="t-body mt-10 inline-flex min-h-11 items-center font-medium underline underline-offset-4 transition-colors hover:text-accent-text"
+          >
+            More about how I work
+          </Link>
+        </Reveal>
+      </section>
+    </>
   );
 }

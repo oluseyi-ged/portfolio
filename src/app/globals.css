@@ -1,26 +1,201 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------
+   The dark room: tokens
+   One ground, one ink, one accent (poppy red, on the live thing),
+   powder blue as the field colour of an open folder.
+   Light theme inverts the ground to paper; the roles do not move.
+---------------------------------------------------------------- */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f5f4f0;
+  --surface: #eae8e1;
+  --surface-2: #dfdcd3;
+  --ink: #0f0f12;
+  --muted: #4a4a52;
+  --accent: #c42724;
+  --accent-ink: #ffffff;
+  /* Poppy red as small text needs a darker tint on a pale ground. */
+  --accent-text: #a81f1d;
+  --field: #b9d3ee;
+  --field-ink: #0f0f12;
+  --edge: #0f0f12;
+
+  --tab-h: 2.75rem;
+  --shoulder: 0.75rem;
+  --page-x: clamp(1rem, 4vw, 4.5rem);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root[data-theme="dark"] {
+  --bg: #0f0f12;
+  --surface: #17171c;
+  --surface-2: #1f1f26;
+  --ink: #efefec;
+  --muted: #b4b2ab;
+  --accent: #d62e2b;
+  --accent-ink: #ffffff;
+  /* On the dark ground the same red has to lift to stay readable. */
+  --accent-text: #ff7a77;
+  --field: #b9d3ee;
+  --field-ink: #0f0f12;
+  --edge: #f2f0ea;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --bg: #0f0f12;
+    --surface: #17171c;
+    --surface-2: #1f1f26;
+    --ink: #efefec;
+    --muted: #b4b2ab;
+    --accent: #d62e2b;
+    --accent-ink: #ffffff;
+    /* On the dark ground the same red has to lift to stay readable. */
+    --accent-text: #ff7a77;
+    --field: #b9d3ee;
+    --field-ink: #0f0f12;
+    --edge: #f2f0ea;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-field: var(--field);
+  --color-field-ink: var(--field-ink);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-grotesk);
+}
+
+/* Base element styles must be layered, or they outrank Tailwind's utilities. */
+@layer base {
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* The five type steps. Nothing on the page sits between them. */
+.t-display {
+  font-size: clamp(2.125rem, 7.5vw, 6.5rem);
+}
+.t-head {
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+}
+.t-sub {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.25;
+}
+.t-body {
+  font-size: 1.0625rem;
+}
+.t-small {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* The one tab shape: a folder tab's shouldered corners. */
+.tab-shape {
+  clip-path: polygon(
+    0 100%,
+    var(--shoulder) 0,
+    calc(100% - var(--shoulder)) 0,
+    100% 100%
+  );
+}
+
+/* The one vertical tab shape, for a tab on a right edge. */
+.tab-shape-v {
+  clip-path: polygon(
+    0 0,
+    100% var(--shoulder),
+    100% calc(100% - var(--shoulder)),
+    0 100%
+  );
+}
+
+@layer base {
+  a {
+    color: inherit;
+  }
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The entrance. Hidden only when motion is welcome and the script is running,
+   so the reduced-motion page and the no-JavaScript page are both complete. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-reveal="on"] [data-reveal-item] {
+    transition:
+      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html[data-reveal="on"] [data-reveal-item]:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

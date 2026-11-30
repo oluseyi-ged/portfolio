@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/lib/writing.ts"
+        ],
+        "createdAt": "2026-11-30T08:52:00.439Z",
+        "reason": "Not markup: a regex that extracts the cover image URL out of Medium's RSS content:encoded HTML. No img tag is rendered from this file."
+      }
+    ]
+  }
+}

@@ -20,7 +20,16 @@ const grotesk = Instrument_Sans({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://oluwaseyi.vercel.app";
+/**
+ * Vercel sets VERCEL_PROJECT_PRODUCTION_URL at build time, so OG tags and
+ * canonicals point at the real deployment without anything to configure.
+ * NEXT_PUBLIC_SITE_URL overrides it once there is a custom domain.
+ */
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

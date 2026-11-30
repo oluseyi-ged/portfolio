@@ -76,8 +76,9 @@ utilities and silently win.
 
 ## Before launch
 
-- Set `NEXT_PUBLIC_SITE_URL` to the real domain so OG tags and canonicals point
-  at it. It currently falls back to a placeholder Vercel URL.
+- `NEXT_PUBLIC_SITE_URL` only needs setting once there is a custom domain. On
+  Vercel the site derives its own URL from `VERCEL_PROJECT_PRODUCTION_URL`, so
+  OG tags and canonicals are right with nothing configured.
 - Update the CV PDF to drop "DevOps" before linking it from the site.
 - Update the GitHub profile website field, which still points at the dead
   `bit.ly/roythedeveloper`.

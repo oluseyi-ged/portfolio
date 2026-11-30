@@ -27,12 +27,13 @@ export function SiteNav() {
       >
         <Link
           href="/"
-          className="t-small inline-flex h-11 shrink-0 items-center font-medium tracking-tight text-ink transition-colors hover:text-accent-text"
+          /* Deliberately not a flex container: flex blockifies its children,
+             which collapses the space before the surname and stacks it on its
+             own line. Padding gives the same 44px target. */
+          className="t-small inline-block shrink-0 py-3 font-medium tracking-tight text-ink transition-colors hover:text-accent-text"
         >
           {profile.shortName}
-          {/* A flex container drops whitespace between text nodes, so the space
-              before the surname has to be a real character. */}
-          <span className="hidden sm:inline">{" Komolafe"}</span>
+          <span className="hidden sm:inline"> Komolafe</span>
         </Link>
 
         <div className="ml-auto md:order-last md:ml-0">

@@ -14,26 +14,27 @@ const subscribeHash = (onChange: () => void) => {
 const readHash = () => window.location.hash.replace(/^#/, "");
 
 /**
- * A drawer of coloured folders, drawn only from the brand's three colours:
- * three reds, two blues and the paper neutral. Ordered so no two neighbours
- * merge into one another, and every ink clears 4.5:1 on its own card.
+ * Each folder wears its own product's colour, sampled from that app's real
+ * App Store icon: Interswitch's teal, Prospa's pink, the GIGXPad X's red,
+ * Ecobank's green, Fidelity's navy, eBanqo's blue.
+ *
+ * Each was then nudged in lightness only, keeping its hue, until it cleared
+ * three things: 4.5:1 for its own ink, 2:1 against both the raven and the
+ * paper ground so no folder disappears into either theme, and 1.7:1 against
+ * the folder beside it so neighbours never merge.
  */
-const FOLDERS = [
-  { card: "#d6342f", ink: "#ffffff" },
-  { card: "#22406f", ink: "#ffffff" },
-  { card: "#b9d3ee", ink: "#0f0f12" },
-  { card: "#8e2320", ink: "#fff1ee" },
-  { card: "#e8e3d6", ink: "#0f0f12" },
-  { card: "#3c6abf", ink: "#ffffff" },
-];
+const FOLDERS: Record<string, { card: string; ink: string }> = {
+  quickteller: { card: "#075975", ink: "#ffffff" },
+  prospa: { card: "#fa518e", ink: "#0f0f12" },
+  gigxpad: { card: "#b84040", ink: "#ffffff" },
+  mysme: { card: "#6da330", ink: "#0f0f12" },
+  "fidelity-bank": { card: "#2f437a", ink: "#ffffff" },
+  ebanqo: { card: "#079ce6", ink: "#0f0f12" },
+};
 
-const folderOf = (slug: string) =>
-  FOLDERS[
-    Math.max(
-      0,
-      work.findIndex((p) => p.slug === slug),
-    ) % FOLDERS.length
-  ];
+const FALLBACK = { card: "#2f437a", ink: "#ffffff" };
+
+const folderOf = (slug: string) => FOLDERS[slug] ?? FALLBACK;
 
 /**
  * The filing cabinet. Each engagement is a folder; pulling a tab opens the file.
@@ -174,6 +175,7 @@ export function Cabinet() {
             onOpen={() => pick(p.slug)}
             onKeyDown={(e) => onKeyDown(e, i)}
             behind={i === 0 ? null : folderOf(shown[i - 1].slug).card}
+            last={i === shown.length - 1}
             tabRef={(el) => {
               tabRefs.current[i] = el;
             }}
@@ -217,6 +219,7 @@ function Folder({
   onOpen,
   onKeyDown,
   behind,
+  last,
   tabRef,
 }: {
   project: Project;
@@ -227,6 +230,8 @@ function Folder({
   onKeyDown: (e: React.KeyboardEvent) => void;
   /** The card colour of the folder in front of this one, if any. */
   behind: string | null;
+  /** The folder at the bottom of the drawer shows more of its face. */
+  last: boolean;
   tabRef: (el: HTMLButtonElement | null) => void;
 }) {
   const tabId = `${baseId}-tab-${project.slug}`;
@@ -274,7 +279,11 @@ function Folder({
 
       <div style={{ backgroundColor: folder.card }}>
         {/* Closed, a folder is a thin band: just enough to say what is inside. */}
-        <Reveal className="mx-(--page-x) flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3">
+        <Reveal
+          className={`mx-(--page-x) flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-3 ${
+            last && !open ? "pb-20 md:pb-28" : "pb-3"
+          }`}
+        >
           <p className="t-small font-medium">{project.client}</p>
           {!open && (
             <p className="t-small hidden min-w-0 flex-1 truncate opacity-80 sm:block">

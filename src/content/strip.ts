@@ -23,7 +23,7 @@ export const strip: StripItem[] = [
   { src: "/play/selah-today.jpg", alt: "Selah's Today screen", w: 720, h: 1600, title: "Selah", href: "/playground#selah" },
   { src: "/work/mysme-1.jpg", alt: "Ecobank Business app screen", w: 900, h: 1955, title: "MySME, Ecobank", href: "/work#mysme" },
   { src: "/play/deckplan.png", alt: "The DeckPlan 3D stage editor", w: 1800, h: 1125, title: "DeckPlan", href: "/playground#deckplan" },
-  { src: "/work/ebanqo-1.jpg", alt: "eBanqo Chat's agent conversation screen", w: 900, h: 1600, title: "eBanqo Chat", href: "/work#ebanqo" },
+  { src: "/work/ebanqo-1.png", alt: "eBanqo Chat profile setup", w: 900, h: 1600, title: "eBanqo Chat", href: "/work#ebanqo" },
   { src: "/work/quickteller-3.png", alt: "Quickteller app screen", w: 900, h: 1600, title: "Quickteller, Interswitch", href: "/work#quickteller" },
   { src: "/play/selah-harvest.jpg", alt: "Selah's Harvest screen", w: 720, h: 1600, title: "Selah", href: "/playground#selah" },
   { src: "/work/prospa-3.jpg", alt: "Prospa app screen", w: 900, h: 1955, title: "Prospa", href: "/work#prospa" },

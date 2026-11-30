@@ -19,7 +19,7 @@ export const roles: Role[] = [
   {
     company: "eBanqo",
     title: "Senior mobile developer",
-    what: "iOS and Android apps for live customer conversations and ticketing across web chat, WhatsApp, Messenger and Instagram.",
+    what: "The iOS and Android app customers use to reach the businesses they deal with: live chat, chatbot answers and issue tracking in one inbox.",
     current: true,
     caseStudy: "ebanqo",
     href: "https://ebanqo.com",

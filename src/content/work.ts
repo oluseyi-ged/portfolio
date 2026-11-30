@@ -56,7 +56,10 @@ export const work: Project[] = [
       },
     ],
     shots: [
-      { src: "/work/quickteller-1.png", alt: "Quickteller bill payment screen listing billers by category" },
+      {
+        src: "/work/quickteller-1.png",
+        alt: "Quickteller bill payment screen listing billers by category",
+      },
       { src: "/work/quickteller-2.png", alt: "Quickteller app screen" },
       { src: "/work/quickteller-3.png", alt: "Quickteller app screen" },
       { src: "/work/quickteller-4.png", alt: "Quickteller app screen" },
@@ -85,7 +88,10 @@ export const work: Project[] = [
       { label: "getprospa.com", href: "https://getprospa.com/" },
     ],
     shots: [
-      { src: "/work/prospa-1.jpg", alt: "Prospa business account home screen showing balance and recent transactions" },
+      {
+        src: "/work/prospa-1.jpg",
+        alt: "Prospa business account home screen showing balance and recent transactions",
+      },
       { src: "/work/prospa-2.jpg", alt: "Prospa app screen" },
       { src: "/work/prospa-3.jpg", alt: "Prospa app screen" },
       { src: "/work/prospa-4.jpg", alt: "Prospa app screen" },
@@ -113,7 +119,10 @@ export const work: Project[] = [
       },
     ],
     shots: [
-      { src: "/work/gigxpad-1.png", alt: "GIGXPad multi-currency wallet screen" },
+      {
+        src: "/work/gigxpad-1.png",
+        alt: "GIGXPad multi-currency wallet screen",
+      },
       { src: "/work/gigxpad-2.png", alt: "GIGXPad app screen" },
       { src: "/work/gigxpad-3.png", alt: "GIGXPad app screen" },
     ],
@@ -145,7 +154,7 @@ export const work: Project[] = [
   },
   {
     slug: "fidelity-bank",
-    icon: null,
+    icon: "/icons/fidelity-bank.jpg",
     name: "Fidelity Bank",
     client: "Fidelity Bank",
     role: "Lead mobile developer, contract",
@@ -155,8 +164,35 @@ export const work: Project[] = [
     body: "A full rebuild of Fidelity Bank's mobile banking app in React Native. I led the mobile team through architecture decisions, sprint planning and delivery, and worked with product stakeholders to turn business and compliance requirements into a roadmap the team could actually ship against. Clean architecture and CI/CD practices went in early, so stability and maintainability were properties of the build rather than an afterthought.",
     stack: ["React Native", "TypeScript", "Clean architecture", "CI/CD"],
     metrics: [],
-    links: [],
-    shots: [],
+    links: [
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/ng/app/fidelity-online-banking/id1051038075",
+      },
+    ],
+    /*
+     * Captures from the rebuild, not the store listing: the screenshots on the
+     * store are still the old app this replaces. Account names and numbers are
+     * blurred, since these came off a real device.
+     */
+    shots: [
+      {
+        src: "/work/fidelity-1.jpg",
+        alt: "The rebuilt Fidelity home screen: account card, term deposits at a glance, and a services grid",
+      },
+      {
+        src: "/work/fidelity-2.jpg",
+        alt: "Fidelity payments screen with quick pay billers and all services",
+      },
+      {
+        src: "/work/fidelity-3.jpg",
+        alt: "Fidelity transaction history with inflow and outflow for the month",
+      },
+      {
+        src: "/work/fidelity-4.jpg",
+        alt: "Fidelity profile screen with account settings and security",
+      },
+    ],
   },
   {
     slug: "ebanqo",
@@ -166,21 +202,24 @@ export const work: Project[] = [
     role: "Senior mobile developer",
     category: "Customer engagement",
     summary:
-      "Live customer conversations across web chat, WhatsApp, Messenger and Instagram.",
-    body: "eBanqo is a conversational AI and omnichannel engagement platform used by businesses across Nigeria. I build the iOS and Android apps that agents use to hold live customer conversations and work tickets, wherever the customer started the conversation. Earlier work there cut load time by 40% through lazy loading and leaner components, and added Jest coverage over the API integration layer.",
+      "One app for talking to every business you deal with, instead of a dozen.",
+    body: "eBanqo Chat is the app customers use to reach the businesses they bank, shop and travel with: ask a question, get an answer from a chatbot or a person, report a failed transaction and follow it until it is resolved. Several businesses run side by side in one inbox, with files, images and video in the thread, and favourites for the ones you contact often. I build the iOS and Android app. Load time came down 40% through lazy loading and leaner components, and the API integration layer got Jest coverage.",
     stack: ["React Native", "TypeScript", "Jest", "REST APIs"],
     metrics: [{ value: "40%", label: "faster load time" }],
     links: [
       {
         label: "App Store",
-        href: "https://apps.apple.com/us/app/ebanqo-chat/id1559207547",
+        href: "https://apps.apple.com/ng/app/ebanqo-chat/id6446952077",
       },
     ],
     shots: [
-      { src: "/work/ebanqo-1.jpg", alt: "eBanqo Chat agent conversation screen" },
-      { src: "/work/ebanqo-2.jpg", alt: "eBanqo Chat app screen" },
-      { src: "/work/ebanqo-3.jpg", alt: "eBanqo Chat app screen" },
-      { src: "/work/ebanqo-4.jpg", alt: "eBanqo Chat app screen" },
+      {
+        src: "/work/ebanqo-1.png",
+        alt: "eBanqo Chat profile setup, asking for a name and an optional photo",
+      },
+      { src: "/work/ebanqo-2.png", alt: "eBanqo Chat app screen" },
+      { src: "/work/ebanqo-3.png", alt: "eBanqo Chat app screen" },
+      { src: "/work/ebanqo-4.png", alt: "eBanqo Chat app screen" },
     ],
   },
 ];

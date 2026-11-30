@@ -2,7 +2,6 @@
  * Where you have worked, your role, and what you built there.
  * Deliberately no dates. This is a portfolio, not a CV.
  *
- * `current: true` puts the "Currently" marker on a role. Only one should have it.
  * `caseStudy` links a role to a folder in the cabinet, where one exists.
  */
 
@@ -10,7 +9,6 @@ export type Role = {
   company: string;
   title: string;
   what: string;
-  current?: boolean;
   caseStudy?: string;
   href?: string;
 };
@@ -20,9 +18,21 @@ export const roles: Role[] = [
     company: "eBanqo",
     title: "Senior mobile developer",
     what: "The iOS and Android app customers use to reach the businesses they deal with: live chat, chatbot answers and issue tracking in one inbox.",
-    current: true,
     caseStudy: "ebanqo",
     href: "https://ebanqo.com",
+  },
+  {
+    company: "Jyro Technologies",
+    title: "Lead, mobile app team",
+    what: "Four branded React Native apps, for customers, agents, riders and cluster managers, all shipping from one monorepo of shared domain, API, auth, UI and permission packages.",
+    caseStudy: "jyro",
+  },
+  {
+    company: "Omnibiz",
+    title: "Senior mobile developer",
+    what: "The iOS and Android app Nigerian shops use to restock FMCG goods, pay later and earn points, and the rebuild of its interface.",
+    caseStudy: "omnibiz",
+    href: "https://omnibiz.com",
   },
   {
     company: "Fidelity Bank",

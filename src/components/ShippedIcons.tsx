@@ -2,12 +2,19 @@ import Image from "next/image";
 import { work } from "@/content/work";
 
 /**
- * The six files as their real shipped app icons, pulled from each App Store
- * listing. Fidelity Bank has no public listing, so it keeps its name instead.
+ * Every filed project as its real shipped app icon, pulled from each App Store
+ * listing. Anything without a public listing keeps its name instead.
+ *
+ * `compact` packs them tighter where the grid is a side note rather than one of
+ * the page's pictures.
  */
-export function ShippedIcons() {
+export function ShippedIcons({ compact = false }: { compact?: boolean }) {
   return (
-    <ul className="grid grid-cols-3 gap-3">
+    <ul
+      className={
+        compact ? "grid grid-cols-4 gap-2.5" : "grid grid-cols-3 gap-3"
+      }
+    >
       {work.map((p) => (
         <li key={p.slug}>
           <a
@@ -21,7 +28,11 @@ export function ShippedIcons() {
                 alt={`${p.name} app icon`}
                 width={512}
                 height={512}
-                sizes="(max-width: 768px) 28vw, 10vw"
+                sizes={
+                  compact
+                    ? "(max-width: 768px) 22vw, 8vw"
+                    : "(max-width: 768px) 30vw, 11vw"
+                }
                 className="aspect-square w-full object-cover transition-transform duration-300 group-hover:-translate-y-1"
               />
             ) : (

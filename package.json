@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check:writing": "node --no-warnings=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/check-writing.mjs"
+    "check:writing": "node --no-warnings=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/check-writing.mjs",
+    "check:prose": "node scripts/check-prose.mjs",
+    "check": "npm run check:prose && npm run check:writing"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

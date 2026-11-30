@@ -35,6 +35,53 @@ export type Project = {
 
 export const work: Project[] = [
   {
+    slug: "jyro",
+    icon: "/icons/jyro.jpg",
+    name: "Jyro",
+    client: "Jyro Technologies",
+    role: "Lead, mobile app team",
+    category: "Commerce platform",
+    summary:
+      "Four branded apps for one marketplace, built out of a single codebase.",
+    body: "Jyro lets people buy from the shops that are on no app at all: say what you want, and an agent sources it and a rider brings it. That takes four audiences and four apps: the customer's, the agent's, the rider's, and the cluster manager's who vouches for them. I lead the mobile app team, and all four ship from one React Native monorepo: shared packages hold the domain models and their Zod schemas, the API client and its caching, auth with token refresh and session handling, the UI kit, the design tokens, and the role-based permission checks. Each app then draws its own brand from those tokens, which is why the customer's app is gold, the agent's pink and the rider's teal while none of the logic is written twice.",
+    stack: ["React Native", "TypeScript", "Monorepo", "REST APIs"],
+    metrics: [],
+    links: [
+      {
+        label: "JYRO",
+        href: "https://apps.apple.com/ng/app/jyro-buy-from-anywhere/id6791633762",
+      },
+      {
+        label: "JYRO Brain",
+        href: "https://apps.apple.com/ng/app/jyro-brain-be-a-boss/id6791933080",
+      },
+      {
+        label: "JYRO Rider",
+        href: "https://apps.apple.com/ng/app/jyro-rider-earn-8x-more/id6791939479",
+      },
+      {
+        label: "Jyro Cluster",
+        href: "https://apps.apple.com/ng/app/jyro-cluster/id6791963505",
+      },
+    ],
+    shots: [
+      {
+        src: "/work/jyro-1.jpg",
+        alt: "The Jyro customer app: naming a store and a drop-off to buy from anywhere",
+      },
+      { src: "/work/jyro-2.jpg", alt: "The Jyro customer app" },
+      { src: "/work/jyro-3.jpg", alt: "JYRO Brain, the agent app" },
+      {
+        src: "/work/jyro-4.jpg",
+        alt: "JYRO Rider, the rider app, in its teal theme",
+      },
+      {
+        src: "/work/jyro-5.jpg",
+        alt: "Jyro Cluster, for managers who vouch for agents and riders",
+      },
+    ],
+  },
+  {
     slug: "quickteller",
     icon: "/icons/quickteller.jpg",
     name: "Quickteller",
@@ -191,6 +238,49 @@ export const work: Project[] = [
       {
         src: "/work/fidelity-4.jpg",
         alt: "Fidelity profile screen with account settings and security",
+      },
+    ],
+  },
+  {
+    slug: "omnibiz",
+    icon: "/icons/omnibiz.jpg",
+    name: "Omnibiz",
+    client: "Omnibiz",
+    role: "Senior mobile developer",
+    category: "Retail ordering",
+    summary:
+      "How corner shops across Nigeria restock, pay later and earn points for it.",
+    body: "Omnibiz is how kiosks, grocery stores and hotels in Nigeria buy their stock: order FMCG goods from Guinness, Nestlé, Power Oil, Peak and Dano in one place, track the delivery, pay later, and earn points along the way. I work on the iOS and Android app. The team is rebuilding its interface now, and these are screens from that rebuild: onboarding a new business, the setup checklist that pays points for finishing a shop profile, the store itself, and the reward tiers.",
+    stack: ["React Native", "TypeScript", "REST APIs"],
+    metrics: [],
+    links: [
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/ng/app/omnibiz-retail/id1567386121",
+      },
+    ],
+    /* From the rebuild in progress, not the store listing: the screenshots on
+       the store are still the interface this replaces. */
+    shots: [
+      {
+        src: "/work/omnibiz-1.png",
+        alt: "The rebuilt Omnibiz home screen: a setup checklist paying points per step, and quick actions",
+      },
+      {
+        src: "/work/omnibiz-2.png",
+        alt: "The Omnibiz store: reward points banner, brands, and a shop's favourites",
+      },
+      {
+        src: "/work/omnibiz-3.png",
+        alt: "Omnibiz onboarding, choosing a business type",
+      },
+      {
+        src: "/work/omnibiz-4.png",
+        alt: "Finishing a shop profile: outlet type and a storefront photo for location",
+      },
+      {
+        src: "/work/omnibiz-5.png",
+        alt: "An Omnibiz profile with reward tier, membership and account manager",
       },
     ],
   },

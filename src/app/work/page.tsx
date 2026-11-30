@@ -28,7 +28,7 @@ export default function WorkPage() {
 
         <Reveal delay={0.1} className="md:col-span-4 md:col-start-9 md:self-end">
           <h2 className="t-small mb-3 text-muted">Shipped and on the stores</h2>
-          <ShippedIcons />
+          <ShippedIcons compact />
         </Reveal>
       </div>
 

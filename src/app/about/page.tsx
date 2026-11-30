@@ -51,18 +51,19 @@ export default function AboutPage() {
                   I have spent more than five years building apps people trust
                   with their money: payments, business banking, crypto wallets
                   and the customer conversations around them. Most of that is
-                  React Native and TypeScript, with React and Next.js on the web.
+                  React Native and TypeScript, with React and Next.js on the
+                  web.
                 </p>
               </div>
 
               <div>
                 <h2 className="t-sub mb-3 font-medium">And the backend</h2>
                 <p className="t-body text-muted">
-                  Second, and junior, and I would rather say so. At Numa I worked
-                  in NestJS, building a chat system over WebSockets and handling
-                  authentication. It is enough to hold a sensible conversation
-                  with the people who own the API, and to take a service on when
-                  a team needs it.
+                  Second, and junior, and I would rather say so. At Numa I
+                  worked in NestJS, building a chat system over WebSockets and
+                  handling authentication. It is enough to hold a sensible
+                  conversation with the people who own the API, and to take a
+                  service on when a team needs it.
                 </p>
               </div>
 
@@ -86,14 +87,7 @@ export default function AboutPage() {
           {roles.map((r, i) => (
             <li key={r.company}>
               <Reveal delay={Math.min(i * 0.04, 0.2)}>
-                <h3 className="t-sub font-medium">
-                  {r.company}
-                  {r.current && (
-                    <span className="t-small ml-2 bg-accent px-2 py-0.5 align-middle text-accent-ink">
-                      Currently
-                    </span>
-                  )}
-                </h3>
+                <h3 className="t-sub font-medium">{r.company}</h3>
                 <p className="t-small mb-1 text-accent-text">{r.title}</p>
                 <p className="t-body text-muted">{r.what}</p>
                 {r.caseStudy && (
@@ -143,7 +137,9 @@ export default function AboutPage() {
           </div>
 
           <Reveal>
-            <h3 className="t-sub mt-14 mb-5 font-medium">What I have shipped</h3>
+            <h3 className="t-sub mt-14 mb-5 font-medium">
+              What I have shipped
+            </h3>
             <div className="max-w-md">
               <ShippedIcons />
             </div>

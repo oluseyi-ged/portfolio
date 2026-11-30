@@ -24,12 +24,14 @@ const readHash = () => window.location.hash.replace(/^#/, "");
  * the folder beside it so neighbours never merge.
  */
 const FOLDERS: Record<string, { card: string; ink: string }> = {
+  jyro: { card: "#e69f12", ink: "#0f0f12" },
   quickteller: { card: "#075975", ink: "#ffffff" },
   prospa: { card: "#fa518e", ink: "#0f0f12" },
   gigxpad: { card: "#b84040", ink: "#ffffff" },
   mysme: { card: "#6da330", ink: "#0f0f12" },
   "fidelity-bank": { card: "#2f437a", ink: "#ffffff" },
-  ebanqo: { card: "#079ce6", ink: "#0f0f12" },
+  omnibiz: { card: "#fa5d2f", ink: "#0f0f12" },
+  ebanqo: { card: "#0070a8", ink: "#ffffff" },
 };
 
 const FALLBACK = { card: "#2f437a", ink: "#ffffff" };

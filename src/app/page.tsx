@@ -9,8 +9,11 @@ export default function Home() {
   return (
     <>
       {/* Lit strip, four corners. The row is the one loud moment. */}
-      <section className="flex min-h-[calc(100svh-4.5rem)] flex-col justify-between py-6 md:py-10">
-        <div className="mx-(--page-x) flex items-baseline justify-between gap-6">
+      <section className="flex min-h-[calc(100svh-6.5rem)] flex-col justify-start gap-7 py-6 md:min-h-[calc(100svh-4.5rem)] md:justify-between md:gap-0 md:py-10">
+        {/* Hidden on a phone: the nav already carries the name and the sentence
+            under the headline already says the role, so on a small screen this
+            row is two lines of repetition above the one thing worth reading. */}
+        <div className="mx-(--page-x) hidden items-baseline justify-between gap-6 md:flex">
           <p className="t-small font-medium">
             {profile.name}, {profile.role.toLowerCase()}
           </p>
